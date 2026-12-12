@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="반포침례교회 - 서울 서초구 신반포로 20 상가 A동 3층 305호. 주일 예배 오전 11시, 바이블스쿨 오전 10시. 1975년 창립.">
+<meta property="og:title" content="반포침례교회">
+<meta property="og:description" content="선한 영향력을 끼치는 교회 · 주일 예배 오전 11시 · 구반포역 도보 5분">
+<title>반포침례교회</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@700&display=swap">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.sermon-empty { background: var(--soft); border-radius: 22px; padding: 36px; display: grid; gap: 14px; justify-items: start; }
+
+/* Layout: 큰 첫 화면 → 큰 섹션 제목 + 넓은 여백, 짙은 숲색 패널과 밝은 섹션이 번갈아 나오는 구성.
+   반포침례교회 고유 톤: 짙은 숲색 + 따뜻한 금빛, 부드러운 바탕체 제목. 한 가지 룩으로 고정 */
+:root {
+  --forest: #15261e;
+  --forest-2: #1e3329;
+  --forest-line: #2f4a3c;
+  --paper: #f6f6f1;
+  --white: #ffffff;
+  --ink: #18201c;
+  --muted: #66706a;
+  --muted-on-dark: #a9b8ae;
+  --line: #e2e5dd;
+  --gold: #e4c06e;      /* 어두운 바탕 위 강조 */
+  --green: #2f6b46;     /* 밝은 바탕 위 강조 */
+  --soft: #ecefe7;
+  --font-title: "Gowun Batang", "Batang", serif;
+  --font-body: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.75; word-break: keep-all; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+.wrap { max-width: 1180px; margin: 0 auto; padding-left: max(20px, env(safe-area-inset-left, 0px)); padding-right: max(20px, env(safe-area-inset-right, 0px)); }
+
+.draft-note { background: var(--gold); color: var(--forest); font-size: 13px; font-weight: 500; text-align: center; padding-block: 6px; }
+
+/* 헤더 */
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 20; background: var(--forest); }
+header.site { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 10; background: color-mix(in srgb, var(--forest) 90%, transparent); backdrop-filter: blur(10px); color: var(--white); }
+header.site .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-title); font-weight: 700; font-size: 19px; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+nav.main { display: flex; gap: 8px; font-size: 15px; font-weight: 500; }
+.nav-item { position: relative; }
+.nav-top { background: none; border: 0; font: inherit; color: var(--muted-on-dark); padding: 8px 14px; cursor: pointer; display: flex; align-items: center; gap: 6px; border-radius: 10px; }
+.nav-top::after { content: ""; width: 6px; height: 6px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg) translateY(-2px); transition: transform .2s; }
+.nav-item:hover .nav-top, .nav-item:focus-within .nav-top, .nav-item.open .nav-top { color: var(--white); }
+.nav-item:hover .nav-top::after, .nav-item.open .nav-top::after { transform: rotate(-135deg) translateY(-2px); }
+.sub { position: absolute; top: 100%; left: 50%; min-width: 190px; padding-top: 12px; transform: translate(-50%, 6px); opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s; }
+.sub ul { list-style: none; margin: 0; padding: 8px; background: var(--forest-2); border: 1px solid var(--forest-line); border-radius: 16px; box-shadow: 0 16px 40px rgba(0,0,0,.28); }
+.sub a { display: block; padding: 10px 14px; border-radius: 10px; color: var(--white); font-size: 14px; white-space: nowrap; }
+.sub a small { display: block; font-size: 12px; color: var(--muted-on-dark); font-weight: 400; margin-top: 1px; }
+.sub a:hover, .sub a:focus-visible { background: color-mix(in srgb, var(--gold) 14%, transparent); }
+.nav-item:hover .sub, .nav-item:focus-within .sub, .nav-item.open .sub { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.head-btn { border: 1px solid var(--forest-line); color: var(--white); border-radius: 999px; padding: 8px 18px; font-size: 14px; font-weight: 500; white-space: nowrap; }
+.head-btn:hover { border-color: var(--gold); }
+
+/* 첫 화면 */
+.hero { background: var(--forest); color: var(--white); position: relative; overflow: hidden; }
+.hero::before { content: ""; position: absolute; right: -10%; top: -30%; width: 70%; aspect-ratio: 1; background: radial-gradient(circle, color-mix(in srgb, var(--gold) 20%, transparent), transparent 62%); pointer-events: none; }
+.hero .wrap { position: relative; padding-block: clamp(80px, 13vw, 160px) 56px; }
+.hero .en { font-size: 13px; letter-spacing: .3em; color: var(--gold); font-weight: 500; }
+.hero h1 { font-family: var(--font-title); font-weight: 700; font-size: clamp(52px, 10vw, 132px); line-height: 1.08; letter-spacing: -.03em; margin-top: 18px; }
+.hero .tagline { margin: 24px 0 0; font-family: var(--font-title); font-size: clamp(19px, 2.2vw, 24px); color: var(--muted-on-dark); }
+.hero-actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 700; font-size: 15px; transition: transform .15s; }
+.btn:hover { transform: translateY(-1px); }
+.btn.gold { background: var(--gold); color: var(--forest); }
+.btn.line { border: 1px solid var(--forest-line); color: var(--white); }
+.btn.dark { background: var(--forest); color: var(--white); }
+.hero-info { margin-top: clamp(64px, 9vw, 110px); padding-top: 22px; border-top: 1px solid var(--forest-line); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.hero-info div { min-width: 0; }
+.hero-info dt { font-size: 13px; color: var(--muted-on-dark); }
+.hero-info dd { margin: 2px 0 0; font-size: 18px; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+/* 공통 섹션 */
+section.sec .wrap { padding-block: clamp(80px, 11vw, 130px); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; margin-bottom: 52px; }
+.kicker { font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .04em; }
+.kicker .en { font-weight: 500; color: var(--muted); letter-spacing: .2em; font-size: 11px; margin-left: 10px; }
+.title { font-family: var(--font-title); font-weight: 700; font-size: clamp(40px, 6vw, 76px); line-height: 1.15; letter-spacing: -.03em; margin-top: 14px; }
+.more { font-size: 14px; font-weight: 500; color: var(--muted); border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
+.panel { background: var(--forest); color: var(--white); border-radius: 36px; margin-inline: max(12px, env(safe-area-inset-left, 0px)); }
+.panel .kicker { color: var(--gold); }
+.panel .kicker .en { color: var(--muted-on-dark); }
+
+/* 교회의 목표 */
+.mission-top { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: end; }
+.mission-top > div { min-width: 0; }
+.statement { font-family: var(--font-title); font-size: clamp(22px, 2.8vw, 32px); line-height: 1.6; }
+.statement em { font-style: normal; color: var(--gold); }
+.verse-ref { margin-top: 14px; font-size: 13px; color: var(--muted-on-dark); }
+.goals { margin-top: 64px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.goal { background: var(--forest-2); border-radius: 22px; padding: 30px; }
+.goal .k { display: inline-block; font-size: 13px; font-weight: 700; color: var(--forest); background: var(--gold); border-radius: 999px; padding: 2px 12px; }
+.goal h3 { font-family: var(--font-title); font-size: 24px; margin-top: 18px; }
+.goal p { margin: 8px 0 0; color: var(--muted-on-dark); font-size: 15px; }
+
+/* 교회 역사 */
+.tl-hint { margin: 0 0 18px; font-size: 14px; color: var(--muted); }
+.tl-scroll { overflow-x: auto; padding-bottom: 6px; }
+.tl-track { position: relative; min-width: 700px; height: 96px; margin-inline: 28px; }
+.tl-line, .tl-fill { position: absolute; left: 0; top: 30px; height: 3px; border-radius: 3px; }
+.tl-line { right: 0; background: var(--line); }
+.tl-fill { width: 0; background: var(--green); transition: width .4s ease; }
+.tl-dot { position: absolute; top: 31px; left: var(--x); transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; }
+.tl-dot .d { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; transform: translate(-50%, -50%); border-radius: 50%; background: var(--paper); border: 3px solid var(--green); transition: transform .2s, background .2s; }
+.tl-dot .y { position: absolute; top: 40px; left: 50%; transform: translateX(-50%); font-family: var(--font-title); font-weight: 700; font-size: 16px; color: var(--muted); white-space: nowrap; transition: color .2s, font-size .2s; font-variant-numeric: tabular-nums; }
+.tl-dot.past .d { background: var(--green); }
+.tl-dot:hover .d, .tl-dot.on .d { transform: translate(-50%, -50%) scale(1.45); background: var(--green); box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 18%, transparent); }
+.tl-dot.on .y { color: var(--ink); font-size: 19px; }
+.tl-dot:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; border-radius: 50%; }
+.tl-panel { margin-top: 12px; display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; background: var(--soft); border-radius: 20px; padding: 24px 30px; min-height: 120px; max-width: 820px; }
+.tl-big { font-family: var(--font-title); font-weight: 700; font-size: clamp(36px, 4.4vw, 52px); line-height: 1; color: var(--green); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tl-body { min-width: 0; }
+.tl-date { font-size: 13px; font-weight: 700; color: var(--green); }
+.tl-body h3 { font-family: var(--font-title); font-size: 21px; margin-top: 2px; }
+.tl-body p { margin: 4px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); max-width: 40em; }
+.tl-panel.swap .tl-big, .tl-panel.swap .tl-body { animation: tlIn .35s ease; }
+@keyframes tlIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 700px) {
+  .tl-panel { grid-template-columns: 1fr; gap: 8px; padding: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .tl-panel.swap .tl-big, .tl-panel.swap .tl-body { animation: none; } }
+.tl-note { margin: 28px 0 0; font-size: 13px; color: var(--muted); }
+.anniv { margin-top: 40px; max-width: 560px; }
+
+/* 언어 선택 */
+.head-right { display: flex; align-items: center; gap: 10px; }
+.lang { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--forest-line); border-radius: 999px; padding: 4px 6px 4px 12px; cursor: pointer; }
+.lang:hover { border-color: var(--gold); }
+.lang svg { width: 16px; height: 16px; fill: none; stroke: var(--white); stroke-width: 1.6; flex: none; }
+.lang select { appearance: none; -webkit-appearance: none; background: transparent; border: 0; color: var(--white); font: 500 14px var(--font-body); padding: 4px 18px 4px 0; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 6px center, right 2px center; background-size: 4px 4px; background-repeat: no-repeat; }
+.lang select:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 6px; }
+html[lang="en"] .kicker .en, html[lang="en"] .hero .en { display: none; }
+html[lang="ja"] { --font-title: "Noto Serif JP", "Yu Mincho", serif; --font-body: "Noto Sans JP", "Yu Gothic", "Meiryo", sans-serif; }
+html[lang="ja"] body { word-break: normal; line-break: strict; }
+@media (max-width: 560px) { .head-btn { display: none; } }
+
+/* 휴대폰 메뉴 (☰) */
+.menu-btn { display: none; width: 42px; height: 42px; flex: none; border-radius: 12px; border: 1px solid var(--forest-line); background: transparent; cursor: pointer; padding: 0; position: relative; }
+.menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px; background: var(--white); transition: transform .25s, opacity .2s, top .25s; }
+.menu-btn span:nth-child(1) { top: 14px; }
+.menu-btn span:nth-child(2) { top: 20px; }
+.menu-btn span:nth-child(3) { top: 26px; }
+.menu-open .menu-btn span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+.menu-open .menu-btn span:nth-child(2) { opacity: 0; }
+.menu-open .menu-btn span:nth-child(3) { top: 20px; transform: rotate(-45deg); }
+.menu-btn:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.nav-cta { display: none; }
+@media (max-width: 900px) {
+  .menu-btn { display: inline-block; }
+  header.site .wrap { position: relative; }
+  header.site.menu-open nav.main { display: flex; flex-direction: column; gap: 0; position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - 80px); overflow-y: auto; background: var(--forest-2); border-top: 1px solid var(--forest-line); box-shadow: 0 24px 40px rgba(15, 25, 50, .18); padding: 8px max(20px, env(safe-area-inset-right, 0px)) 24px max(20px, env(safe-area-inset-left, 0px)); animation: menuIn .22s ease; }
+  header.site.menu-open .nav-item { border-bottom: 1px solid var(--line); }
+  header.site.menu-open .nav-top { width: 100%; justify-content: space-between; padding: 16px 2px; font-size: 17px; font-weight: 700; color: var(--white); border-radius: 0; }
+  header.site.menu-open .sub { position: static; transform: none; opacity: 1; visibility: visible; min-width: 0; padding: 0 0 12px; display: none; transition: none; }
+  header.site.menu-open .nav-item.open .sub { display: block; }
+  header.site.menu-open .sub ul { box-shadow: none; border: 0; background: var(--soft); border-radius: 14px; padding: 6px; }
+  header.site.menu-open .sub a { white-space: normal; }
+  header.site.menu-open .nav-cta { display: block; margin-top: 20px; text-align: center; background: var(--gold); color: #ffffff; border-radius: 999px; padding: 14px; font-weight: 700; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { header.site.menu-open nav.main { animation: none; } }
+
+/* 온라인 헌금 */
+.offer { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.offer > div { min-width: 0; }
+.offer-lead { margin: 20px 0 0; font-size: 17px; color: var(--muted); max-width: 30em; }
+.acct { background: var(--soft); border: 1px solid var(--line); border-radius: 28px; padding: 36px; }
+.acct-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.bank { font-size: 16px; font-weight: 700; }
+.tmp { font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; background: #ffffff; }
+.acct-no { font-family: var(--font-title); font-weight: 700; font-size: clamp(26px, 3.2vw, 36px); letter-spacing: .02em; margin-top: 10px; font-variant-numeric: tabular-nums; color: var(--green); user-select: all; overflow-wrap: anywhere; }
+.holder { font-size: 15px; color: var(--muted); margin-top: 4px; }
+.acct .copy { margin-top: 20px; border: 0; cursor: pointer; font-family: inherit; }
+.copy-msg { margin-left: 10px; font-size: 14px; color: var(--green); font-weight: 500; }
+.kinds { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; padding-top: 22px; border-top: 1px solid var(--line); }
+.kinds span { font-size: 14px; padding: 5px 14px; border-radius: 999px; background: #ffffff; border: 1px solid var(--line); }
+.how { margin: 16px 0 0; font-size: 15px; }
+.how span { color: var(--muted); font-size: 14px; }
+@media (max-width: 900px) { .offer { grid-template-columns: 1fr; gap: 28px; } }
+.btn.line-dark { margin-top: 12px; margin-left: 6px; border: 1px solid var(--line); background: #ffffff; color: var(--ink); cursor: pointer; font-family: inherit; padding: 13px 22px; }
+.btn.line-dark:hover { border-color: var(--gold); }
+
+/* 온라인 헌금 안내 창 */
+.offer-dlg { width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; border: 0; border-radius: 28px; padding: 36px; background: #ffffff; color: var(--ink); box-shadow: 0 30px 80px rgba(15, 25, 50, .3); }
+.offer-dlg::backdrop { background: rgba(15, 22, 40, .55); backdrop-filter: blur(3px); }
+.offer-dlg[open] { animation: dlgIn .25s ease; }
+@keyframes dlgIn { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+.dlg-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; }
+.dlg-head h2 { font-family: var(--font-title); font-size: 30px; margin-top: 8px; }
+.dlg-x { width: 40px; height: 40px; flex: none; border-radius: 50%; border: 1px solid var(--line); background: #ffffff; font-size: 22px; line-height: 1; cursor: pointer; color: var(--muted); }
+.dlg-x:hover { color: var(--ink); border-color: var(--gold); }
+.dlg-lead { margin: 10px 0 0; color: var(--muted); }
+.dlg-label { font-size: 13px; font-weight: 700; color: var(--green); margin-bottom: 8px; }
+.dlg-acct { margin-top: 24px; background: var(--soft); border-radius: 20px; padding: 22px 24px; }
+.dlg-acct-row { display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap; }
+.dlg-acct-row > div { min-width: 0; }
+.dlg-acct .acct-no { font-size: 28px; margin-top: 4px; }
+.dlg-acct .copy { margin-top: 0; }
+.dlg-acct .copy-msg { display: block; margin: 6px 0 0; min-height: 1em; }
+.dlg-steps { list-style: none; counter-reset: st; margin: 26px 0 26px; padding: 0; display: grid; gap: 14px; }
+.dlg-steps li { counter-increment: st; display: grid; grid-template-columns: 34px 1fr; column-gap: 14px; }
+.dlg-steps li::before { content: counter(st); grid-row: span 2; width: 34px; height: 34px; border-radius: 50%; background: var(--gold); color: #ffffff; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.dlg-steps b { font-size: 17px; }
+.dlg-steps span { font-size: 15px; color: var(--muted); }
+.dlg-table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.dlg-table th, .dlg-table td { text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.dlg-table th { font-weight: 500; color: var(--muted); width: 45%; }
+.dlg-table td { font-weight: 700; }
+.dlg-note { margin-top: 24px; display: grid; gap: 4px; font-size: 15px; }
+.dlg-note span { color: var(--muted); }
+.dlg-contact { margin-top: 6px; color: var(--ink) !important; }
+.dlg-done { margin-top: 26px; width: 100%; justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+@media (max-width: 560px) { .offer-dlg { padding: 24px; border-radius: 22px; } .dlg-head h2 { font-size: 24px; } }
+@media (prefers-reduced-motion: reduce) { .offer-dlg[open] { animation: none; } }
+@media (max-width: 560px) { .acct { padding: 26px; } }
+
+/* 섬기는 분들: 목회자 3명 큰 사진 + 아래 팀 */
+.leaders { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.leader { min-width: 0; }
+.leader .photo { position: relative; overflow: hidden; }
+.leader .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.leader .ph { display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+.leader .ph svg { width: 56px; height: 56px; fill: none; stroke: var(--muted); stroke-width: 1.2; opacity: .6; }
+.leader .role { margin-top: 20px; font-size: 14px; color: var(--green); font-weight: 700; }
+.leader h3 { font-family: var(--font-title); font-size: 28px; margin-top: 2px; }
+.leader p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.teams { margin-top: 48px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.team > div:last-child { min-width: 0; }
+@media (max-width: 760px) {
+  .leaders { grid-template-columns: 1fr; max-width: 420px; }
+  .teams { grid-template-columns: 1fr; }
+}
+
+/* 섬기는 분들 (기존) */
+.pastor { display: grid; grid-template-columns: 320px 1fr; gap: 56px; align-items: center; }
+.pastor > div { min-width: 0; }
+.photo { aspect-ratio: 4 / 5; max-width: 100%; border-radius: 28px; background: linear-gradient(160deg, var(--soft), color-mix(in srgb, var(--soft) 82%, var(--green))); display: grid; place-items: center; color: var(--muted); font-size: 14px; }
+.pastor .role { font-size: 14px; color: var(--green); font-weight: 700; }
+.pastor h3 { font-family: var(--font-title); font-size: 36px; margin-top: 4px; }
+.pastor blockquote { margin: 22px 0 0; font-family: var(--font-title); font-size: 20px; line-height: 1.85; max-width: 32em; }
+.pastor small { display: block; margin-top: 14px; color: var(--muted); font-size: 12px; }
+.staff { margin-top: 64px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.person { background: var(--white); border-radius: 22px; padding: 24px; display: flex; gap: 16px; align-items: center; }
+.person .avatar { width: 54px; height: 54px; flex: none; border-radius: 50%; background: var(--paper); display: grid; place-items: center; font-family: var(--font-title); font-weight: 700; color: var(--green); font-size: 18px; }
+.person .r { font-size: 12px; color: var(--green); font-weight: 700; }
+.person b { display: block; font-size: 17px; }
+.person span { font-size: 14px; color: var(--muted); }
+
+/* 예배 */
+.services { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; }
+.svc { border-radius: 28px; padding: 36px; background: var(--white); min-width: 0; }
+.svc.sun { background: var(--forest-2); }
+.svc .day { font-size: 14px; font-weight: 700; color: var(--green); }
+.svc.sun .day { color: var(--gold); }
+.svc ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.svc li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding-block: 18px; border-bottom: 1px solid var(--line); }
+.svc.sun li { border-color: var(--forest-line); }
+.svc li:last-child { border-bottom: 0; }
+.svc .n { font-size: 19px; font-weight: 500; }
+.svc .t { font-family: var(--font-title); font-weight: 700; font-size: clamp(30px, 3.6vw, 42px); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.svc .t small { font-family: var(--font-body); font-size: 14px; font-weight: 500; margin-right: 8px; opacity: .6; }
+.svc-note { margin: 20px 0 0; color: var(--muted-on-dark); font-size: 15px; }
+
+/* 설교 */
+.sermons { display: grid; grid-template-columns: 1.5fr 1fr; gap: 24px; }
+.sermons > * { min-width: 0; }
+.sermon { display: flex; flex-direction: column; gap: 8px; cursor: pointer; }
+.thumb { position: relative; aspect-ratio: 16 / 9; max-width: 100%; border-radius: 22px; overflow: hidden; background: linear-gradient(135deg, var(--forest-line), var(--forest)); display: grid; place-items: center; }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.thumb .play { position: relative; width: 60px; height: 60px; border-radius: 50%; background: var(--gold); display: grid; place-items: center; transition: transform .2s; }
+.thumb .play svg { width: 18px; height: 18px; fill: var(--forest); margin-left: 3px; }
+.sermon:hover .play { transform: scale(1.08); }
+.sermon .series { font-size: 13px; font-weight: 700; color: var(--green); margin-top: 12px; }
+.sermon h3 { font-family: var(--font-title); font-size: 26px; line-height: 1.4; }
+.sermon .meta { font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.side-list { display: flex; flex-direction: column; gap: 14px; }
+.sermon.small { flex-direction: row; gap: 16px; align-items: center; background: var(--white); border-radius: 20px; padding: 12px; }
+.sermon.small .thumb { width: 44%; flex: none; border-radius: 14px; }
+.sermon.small .play { width: 36px; height: 36px; } .sermon.small .play svg { width: 12px; height: 12px; }
+.sermon.small .series { margin-top: 0; font-size: 12px; }
+.sermon.small h3 { font-size: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.sermon.small .meta { font-size: 12px; }
+.sermon.small > div:last-child { min-width: 0; }
+
+/* 새가족 */
+.newhere { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.newhere > div { min-width: 0; }
+.newhere p.lead { color: var(--muted); margin: 20px 0 0; font-size: 17px; }
+.cards { display: grid; gap: 14px; }
+.ncard { display: grid; grid-template-columns: 52px 1fr 20px; gap: 18px; align-items: center; padding: 24px; border-radius: 22px; background: var(--white); border: 1px solid transparent; transition: border-color .2s; }
+.ncard:hover { border-color: var(--green); }
+.ncard .ic { width: 52px; height: 52px; border-radius: 50%; background: var(--paper); display: grid; place-items: center; }
+.ncard .ic svg { width: 22px; height: 22px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ncard b { display: block; font-size: 18px; }
+.ncard span { font-size: 14px; color: var(--muted); }
+.ncard .arrow { color: var(--muted); }
+
+/* 오시는 길 */
+.visit { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.visit > div { min-width: 0; }
+.addr-card { background: var(--forest-2); border-radius: 28px; padding: 36px; }
+.addr-card .addr { font-family: var(--font-title); font-size: 26px; font-weight: 700; }
+.addr-card dl { margin: 24px 0 0; display: grid; grid-template-columns: 80px 1fr; }
+.addr-card dt, .addr-card dd { margin: 0; padding-block: 14px; border-top: 1px solid var(--forest-line); }
+.addr-card dt { font-size: 14px; color: var(--muted-on-dark); }
+.map-ph { border-radius: 28px; background: var(--forest-2); display: grid; place-items: center; text-align: center; padding: 32px; min-height: 300px; }
+.map-ph .pin { width: 14px; height: 14px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 10px color-mix(in srgb, var(--gold) 20%, transparent), 0 0 0 22px color-mix(in srgb, var(--gold) 8%, transparent); margin: 0 auto 20px; }
+.map-ph b { font-family: var(--font-title); font-size: 20px; display: block; }
+.map-ph span { font-size: 14px; color: var(--muted-on-dark); }
+.map-ph .btn { margin-top: 20px; }
+
+footer .wrap { padding-block: 48px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px; color: var(--muted); }
+footer .brand-f { font-family: var(--font-title); font-weight: 700; font-size: 20px; color: var(--ink); }
+
+@media (max-width: 900px) {
+  nav.main { display: none; }
+  .mission-top, .pastor, .services, .sermons, .newhere, .visit { grid-template-columns: 1fr; }
+  .pastor .photo { max-width: 260px; }
+  .goals, .staff { grid-template-columns: 1fr 1fr; }
+  .goals .goal:last-child { grid-column: 1 / -1; }
+  .panel { border-radius: 26px; }
+}
+@media (max-width: 560px) {
+  .goals, .staff { grid-template-columns: 1fr; }
+  .hero-info { grid-template-columns: 1fr; gap: 12px; }
+  .svc, .addr-card { padding: 26px; }
+  .sermon.small .thumb { width: 40%; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* 색상: 밝은 하양 & 파랑 (확정) */
+:root { --forest:#e9eef6; --forest-2:#ffffff; --forest-line:#d3dbe8; --muted-on-dark:#5c6678; --gold:#2f5fd0; --green:#2f5fd0; --paper:#ffffff; --ink:#151a24; --muted:#5f6878; --line:#e6eaf1; --soft:#f2f5fa; --white:#151a24; }
+:root .btn.gold, :root .goal .k { color: #ffffff; }
+:root .thumb .play svg { fill: #ffffff; }
+:root .person, :root .ncard, :root .sermon.small, :root .svc:not(.sun) { background: #ffffff; border: 1px solid var(--line); }
+:root .thumb { background: linear-gradient(135deg, color-mix(in srgb, var(--gold) 22%, #ffffff), color-mix(in srgb, var(--gold) 45%, #ffffff)); }
+
+/* 부드러운 스크롤 */
+html { scroll-behavior: smooth; }
+section[id] { scroll-margin-top: 72px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+</head>
+<body>
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="none" stroke="var(--gold)" stroke-width="1.5"/><path d="M13 6v14M8.5 11h9" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></svg>반포침례교회</a>
+    <nav class="main" id="mainNav" aria-label="주요 메뉴" data-lenis-prevent>
+      <div class="nav-item">
+        <button class="nav-top" type="button" aria-expanded="false">교회 소개</button>
+        <div class="sub"><ul>
+          <li><a href="#mission">교회 비전<small>예배 · 양육 · 선교</small></a></li>
+          <li><a href="#history">교회 역사<small>걸어온 길</small></a></li>
+          <li><a href="#staff">섬기는 분들<small>담임목사 · 협동 사역자 · 전도사</small></a></li>
+          <li><a href="#staff-list">찬양팀 · 행정팀<small>함께 섬기는 팀</small></a></li>
+          <li><a href="#newhere">새가족 안내<small>처음 오신 분께</small></a></li>
+        </ul></div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-top" type="button" aria-expanded="false">예배 안내</button>
+        <div class="sub"><ul>
+          <li><a href="#worship">바이블스쿨<small>주일 오전 10:00</small></a></li>
+          <li><a href="#worship">주일 예배<small>주일 오전 11:00</small></a></li>
+          <li><a href="#worship">청년 예배<small>주일 오후 1:00</small></a></li>
+          <li><a href="#worship">수요 예배<small>수요일 오전 11:00</small></a></li>
+        </ul></div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-top" type="button" aria-expanded="false">설교</button>
+        <div class="sub"><ul>
+          <li><a href="#sermons">최근 설교<small>이번 주 말씀</small></a></li>
+          <li><a class="yt-channel" target="_blank" rel="noopener">유튜브 채널 ↗<small>지난 설교 전체 보기</small></a></li>
+        </ul></div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-top" type="button" aria-expanded="false">오시는 길</button>
+        <div class="sub"><ul>
+          <li><a href="#visit">주소와 교통<small>구반포역 4·5번 출구 도보 5분</small></a></li>
+          <li><a href="#offering" class="open-offer">온라인 헌금<small>헌금 방법과 계좌 안내</small></a></li>
+          <li><a href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%8B%A0%EB%B0%98%ED%8F%AC%EB%A1%9C%2020" target="_blank" rel="noopener">지도에서 보기 ↗<small>네이버 지도</small></a></li>
+        </ul></div>
+      </div>
+      <a class="nav-cta" href="#newhere">처음 오셨나요?</a>
+    </nav>
+    <div class="head-right">
+      <a class="head-btn" href="#newhere">처음 오셨나요?</a>
+      <label class="lang" title="Language">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+        <select id="langSel" aria-label="언어 선택 / Language">
+          <option value="ko">한국어</option>
+          <option value="en">English</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="en">BANPO BAPTIST CHURCH</div>
+      <h1>반포침례교회</h1>
+      <p class="tagline">선한 영향력을 끼치는 교회</p>
+      <div class="hero-actions">
+        <a class="btn gold" href="#worship">예배 안내</a>
+        <a class="btn line" href="#sermons">최근 설교 보기</a>
+      </div>
+      <dl class="hero-info" style="margin-bottom:0">
+        <div><dt>바이블스쿨</dt><dd>주일 오전 10:00</dd></div>
+        <div><dt>주일 예배</dt><dd>주일 오전 11:00</dd></div>
+        <div><dt>위치</dt><dd>서초구 신반포로 20 (구반포역 5분)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="mission" style="padding-top: 12px;">
+    <div class="panel">
+      <div class="wrap">
+        <div class="mission-top">
+          <div>
+            <div class="kicker">교회의 목표<span class="en">OUR MISSION</span></div>
+            <h2 class="title">예배하고,<br>자라고,<br>나아갑니다</h2>
+          </div>
+          <div>
+            <p class="statement" id="i18nStatement">하나님을 <em>예배</em>하고, 말씀으로 <em>자라며</em>, 이웃과 세상으로 <em>나아가는</em> 교회가 되겠습니다.</p>
+            <div class="verse-ref">마태복음 28:19–20</div>
+          </div>
+        </div>
+        <div class="goals">
+          <div class="goal"><span class="k">예배</span><h3>살아 있는 예배</h3><p>온 세대가 한자리에서 마음을 다해 하나님께 예배합니다.</p></div>
+          <div class="goal"><span class="k">양육</span><h3>말씀으로 자라는 제자</h3><p>바이블스쿨과 소그룹으로 삶이 변화되는 신앙을 세워 갑니다.</p></div>
+          <div class="goal"><span class="k">선교</span><h3>이웃과 열방을 향한 섬김</h3><p>지역의 소외된 이웃을 돌보고, 선교사님들과 함께 복음을 전합니다.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="history">
+    <div class="wrap" style="padding-bottom: 0;">
+      <div class="sec-head"><div><div class="kicker">교회 역사<span class="en">OUR HISTORY</span></div><h2 class="title">걸어온 길</h2></div></div>
+      <div class="tl" id="tl">
+        <p class="tl-hint">각 연도의 점에 마우스를 올리면 그해의 이야기가 아래에 크게 나타나요.</p>
+        <div class="tl-scroll">
+          <div class="tl-track" id="tlTrack">
+            <div class="tl-line"></div>
+            <div class="tl-fill" id="tlFill"></div>
+          </div>
+        </div>
+        <div class="tl-panel" id="tlPanel" aria-live="polite">
+          <div class="tl-big" id="tlYear">1975</div>
+          <div class="tl-body">
+            <div class="tl-date" id="tlDate">3월 16일</div>
+            <h3 id="tlTitle">반포침례교회 창립</h3>
+            <p id="tlDesc">반포아파트에서 성도 43명이 모여 첫 예배를 드렸습니다. 미국 미시시피주 오웬 쿠퍼 집사의 헌금이 작은 예배당의 씨앗이 되었습니다.</p>
+          </div>
+        </div>
+      </div>
+      <div class="anniv">
+        <a class="sermon small" data-video="9wOb__XGZdw" target="_blank" rel="noopener">
+          <div class="thumb"><img alt="" hidden><span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></div>
+          <div><div class="series">기념 영상 · 11분</div><h3>반포침례교회 창립 50주년 기념 영상</h3><div class="meta">2025.03.16 · 유튜브에서 보기 ↗</div></div>
+        </a>
+      </div>
+      <p class="tl-note">창립 50주년 기념 영상의 50년 연혁(1975–2025)을 바탕으로 정리했습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="staff">
+    <div class="wrap" style="padding-top: 40px;">
+      <div class="sec-head"><div><div class="kicker">섬기는 분들<span class="en">OUR PEOPLE</span></div><h2 class="title">함께 섬기는 사람들</h2></div></div>
+      <!-- 사진 넣는 법: 각 img의 src에 사진 파일 주소를 넣고 hidden을 지우면 됩니다 -->
+      <div class="leaders">
+        <article class="leader">
+          <div class="photo"><img src="" alt="담임목사 이형원 목사" hidden><span class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>사진 자리</span></div>
+          <div class="role">담임목사</div>
+          <h3>이형원 목사</h3>
+          <p>"한 가족처럼 서로를 돌보는 교회가 되기를 소망합니다."</p>
+        </article>
+        <article class="leader">
+          <div class="photo"><img src="" alt="협동 사역자 ○○○ 목사" hidden><span class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>사진 자리</span></div>
+          <div class="role">협동 사역자</div>
+          <h3>○○○ 목사</h3>
+          <p>교육 · 청년부</p>
+        </article>
+        <article class="leader">
+          <div class="photo"><img src="" alt="전도사 ○○○ 전도사" hidden><span class="ph"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>사진 자리</span></div>
+          <div class="role">전도사</div>
+          <h3>○○○ 전도사</h3>
+          <p>바이블스쿨</p>
+        </article>
+      </div>
+      <div class="teams" id="staff-list" style="scroll-margin-top: 96px;">
+        <div class="person team">
+          <div class="avatar">찬</div>
+          <div><div class="r">찬양팀</div><b>예배 찬양과 반주</b><span>팀장 ○○○ 집사 · 반주 ○○○ · 싱어 ○○○</span></div>
+        </div>
+        <div class="person team">
+          <div class="avatar">행</div>
+          <div><div class="r">행정팀</div><b>교회 사무와 안내</b><span>○○○ 간사 · 평일 10시–5시</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="worship" style="padding-block: 12px;">
+    <div class="panel">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="kicker">예배 안내<span class="en">WORSHIP</span></div><h2 class="title">주일에 만나요</h2></div></div>
+        <div class="services">
+          <div class="svc sun">
+            <div class="day">주일</div>
+            <ul>
+              <li><span class="n">바이블스쿨</span><span class="t"><small>오전</small>10:00</span></li>
+              <li><span class="n">주일 예배</span><span class="t"><small>오전</small>11:00</span></li>
+              <li><span class="n">청년 예배</span><span class="t"><small>오후</small>1:00</span></li>
+            </ul>
+          </div>
+          <div class="svc sun">
+            <div class="day">수요일</div>
+            <ul>
+              <li><span class="n">수요 예배</span><span class="t"><small>오전</small>11:00</span></li>
+            </ul>
+          </div>
+        </div>
+        <p class="svc-note">모든 예배는 상가 A동 3층 305호 예배당에서 드립니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sermons">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><div class="kicker">최근 설교<span class="en">SERMONS</span></div><h2 class="title">이번 주 말씀</h2></div>
+        <a class="more yt-channel" target="_blank" rel="noopener">유튜브에서 전체 보기 ↗</a>
+      </div>
+      <!-- 설교 추가: 유튜브 주소의 v= 뒤 11자리를 data-video 에 넣으면 섬네일과 링크가 자동 연결됩니다 -->
+      <div class="sermons">
+        <a class="sermon" data-video="YlVIz_MMesw" target="_blank" rel="noopener">
+          <div class="thumb"><img alt="" hidden><span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></div>
+          <div class="series">주일설교 · 43분</div>
+          <h3>"하나님의 위로를 맛보며 삽시다!"</h3>
+          <div class="meta">이사야 40:1–3 · 이형원 목사 · 2026.12.06</div>
+        </a>
+        <div class="side-list">
+          <a class="sermon small" data-video="nWlqploFE0k" target="_blank" rel="noopener">
+            <div class="thumb"><img alt="" hidden><span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></div>
+            <div><div class="series">주일설교 · 34분</div><h3>모자무싸</h3><div class="meta">고린도전서 1:22–29 · 노동준 전도사 · 2026.11.29</div></div>
+          </a>
+          <a class="sermon small" data-video="BXMZ0lzIGOk" target="_blank" rel="noopener">
+            <div class="thumb"><img alt="" hidden><span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></div>
+            <div><div class="series">주일설교 · 48분</div><h3>위기의 때에 기억해야 할 말씀</h3><div class="meta">이사야 61:1–3 · 이형원 목사 · 2026.10.25</div></div>
+          </a>
+          <a class="sermon small" data-video="J-7lSp-i3Jo" target="_blank" rel="noopener">
+            <div class="thumb"><img alt="" hidden><span class="play"><svg viewBox="0 0 10 10"><path d="M2 1l7 4-7 4z"/></svg></span></div>
+            <div><div class="series">주일설교 · 29분</div><h3>중보기도의 힘</h3><div class="meta">에베소서 6:18, 디모데전서 2:1–2 · 이형원 목사 · 2026.10.11</div></div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="newhere" style="background: var(--soft);">
+    <div class="wrap newhere">
+      <div>
+        <div class="kicker">새가족 안내<span class="en">WELCOME</span></div>
+        <h2 class="title">처음 오셨나요?</h2>
+        <p class="lead">편한 마음으로 오세요. 예배 후 본당 입구에서 새가족 담당자가 반갑게 안내해 드립니다.</p>
+      </div>
+      <div class="cards">
+        <a class="ncard" href="#worship"><span class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><div><b>예배 시간</b><span>바이블스쿨 오전 10시 · 주일 예배 오전 11시</span></div><span class="arrow">→</span></a>
+        <a class="ncard" href="#sermons"><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5 3.5-5 3.5z"/></svg></span><div><b>설교 먼저 듣기</b><span>최근 설교로 교회를 먼저 만나 보세요.</span></div><span class="arrow">→</span></a>
+        <a class="ncard" href="#visit"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><b>오시는 길</b><span>주소와 주차 안내를 확인하세요.</span></div><span class="arrow">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="visit" style="padding-top: 12px;">
+    <div class="panel" style="margin-top: 72px;">
+      <div class="wrap">
+        <div class="sec-head"><div><div class="kicker">오시는 길<span class="en">LOCATION</span></div><h2 class="title">구반포에서 만나요</h2></div></div>
+        <div class="visit">
+          <div class="addr-card">
+            <div class="addr">서울 서초구 신반포로 20<br>상가 A동 3층 305호</div>
+            <dl>
+              <dt>우편번호</dt><dd>06548</dd>
+              <dt>지하철</dt><dd>9호선 구반포역 4·5번 출구 도보 5분</dd>
+              <dt>주차</dt><dd>상가 주차장 이용 가능</dd>
+              <dt>문의</dt><dd>02-123-4567 <small style="color: var(--muted-on-dark);">(임시 번호)</small></dd>
+            </dl>
+          </div>
+          <div class="map-ph">
+            <div>
+              <div class="pin"></div>
+              <b>반포침례교회</b>
+              <span>신반포로 20 상가 A동 3층 305호 · 구반포역 도보 5분</span><br>
+              <a class="btn gold" href="https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%B4%88%EA%B5%AC%20%EC%8B%A0%EB%B0%98%ED%8F%AC%EB%A1%9C%2020" target="_blank" rel="noopener">네이버 지도에서 보기 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="sec" id="offering">
+    <div class="wrap">
+      <div class="offer">
+        <div>
+          <div class="kicker">온라인 헌금<span class="en">OFFERING</span></div>
+          <h2 class="title">마음을 담아 드리는 헌금</h2>
+          <p class="offer-lead">예배에 함께하지 못하실 때에도 아래 계좌로 헌금하실 수 있습니다. 드려진 헌금은 예배와 교육, 선교와 이웃 섬김에 귀하게 쓰입니다.</p>
+        </div>
+        <div class="acct">
+          <div class="acct-top">
+            <span class="bank">○○은행</span>
+            <span class="tmp">임시 계좌</span>
+          </div>
+          <div class="acct-no" id="acctNo">000-0000-0000-00</div>
+          <div class="holder">예금주 · 반포침례교회</div>
+          <button type="button" class="btn gold copy" id="copyAcct">계좌번호 복사</button>
+          <span class="copy-msg" id="copyMsg" role="status"></span>
+          <div class="kinds">
+            <span>십일조</span><span>주일헌금</span><span>감사헌금</span><span>선교헌금</span><span>구제헌금</span>
+          </div>
+          <button type="button" class="btn line-dark open-offer">헌금 방법 자세히 보기</button>
+          <p class="how" id="i18nHow">입금하실 때 <b>이름 + 헌금 종류</b>를 적어 주세요.<br><span>예) 홍길동감사, 홍길동선교</span></p>
+        </div>
+      </div>
+    </div>
+    <dialog class="offer-dlg" id="offerDlg" aria-labelledby="offerDlgTitle" data-lenis-prevent>
+      <div class="dlg-head">
+        <div>
+          <div class="kicker">온라인 헌금<span class="en">HOW TO GIVE</span></div>
+          <h2 id="offerDlgTitle">온라인 헌금 안내</h2>
+        </div>
+        <button type="button" class="dlg-x" id="offerClose" aria-label="닫기">×</button>
+      </div>
+      <p class="dlg-lead">아래 순서대로 인터넷뱅킹이나 은행 앱에서 헌금하실 수 있습니다.</p>
+
+      <div class="dlg-acct">
+        <div class="dlg-label">헌금 계좌</div>
+        <div class="dlg-acct-row">
+          <div>
+            <div class="bank">○○은행 <span class="tmp">임시 계좌</span></div>
+            <div class="acct-no" id="dlgAcctNo">000-0000-0000-00</div>
+            <div class="holder">예금주 · 반포침례교회</div>
+          </div>
+          <div>
+            <button type="button" class="btn gold copy" id="dlgCopy">계좌번호 복사</button>
+            <div class="copy-msg" id="dlgCopyMsg" role="status"></div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="dlg-steps">
+        <li><b>은행 앱 열기</b><span>사용하시는 은행 앱이나 인터넷뱅킹에 로그인하고 '이체'를 누르세요.</span></li>
+        <li><b>계좌번호 입력</b><span>위의 은행을 고르고 계좌번호를 붙여 넣으세요. 받는 분이 '반포침례교회'인지 꼭 확인해 주세요.</span></li>
+        <li><b>보내는 분 이름 적기</b><span>'받는 분 통장 표시' 칸에 이름과 헌금 종류를 적어 주세요.</span></li>
+        <li><b>금액 확인 후 이체</b><span>금액과 받는 분을 다시 확인하고 이체를 마치면 헌금이 완료됩니다.</span></li>
+      </ol>
+
+      <div class="dlg-label">헌금 종류별 표기</div>
+      <table class="dlg-table">
+        <tbody>
+          <tr><th>십일조</th><td>홍길동십일조</td></tr>
+          <tr><th>주일헌금</th><td>홍길동주일</td></tr>
+          <tr><th>감사헌금</th><td>홍길동감사</td></tr>
+          <tr><th>선교헌금</th><td>홍길동선교</td></tr>
+          <tr><th>구제헌금</th><td>홍길동구제</td></tr>
+        </tbody>
+      </table>
+
+      <div class="dlg-note">
+        <b>기부금 영수증</b>
+        <span>연말정산용 기부금 영수증이 필요하시면 교회 사무실로 연락해 주세요.</span>
+        <span class="dlg-contact"><span>문의</span> 02-123-4567 <span>(임시 번호)</span></span>
+      </div>
+      <button type="button" class="btn gold dlg-done" id="offerDone">닫기</button>
+    </dialog>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand-f">반포침례교회</span>
+    <span>서울 서초구 신반포로 20 상가 A동 3층 305호 (06548) · © 2026 반포침례교회</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+// 마우스 휠 스크롤을 스르륵 부드럽게 (움직임 줄이기 설정을 켠 사람에게는 적용하지 않음)
+if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const lenis = window.lenis = new Lenis({ duration: 1.15, easing: t => 1 - Math.pow(1 - t, 3), anchors: { offset: -72 } });
+  (function raf(time) { lenis.raf(time); requestAnimationFrame(raf); })(performance.now());
+}
+</script>
+<script>
+// 교회 역사: 연도 점에 마우스를 올리거나 누르면 아래 패널에 크게 표시
+(function () {
+  const events = [
+    ['1975', '3월 16일', '반포침례교회 창립', '반포아파트에서 성도 43명이 모여 첫 예배를 드렸습니다. 미국 미시시피주 오웬 쿠퍼 집사의 헌금이 작은 예배당의 씨앗이 되었습니다.'],
+    ['1976', '12월', '교회 본당 마련', '교회 본당을 매입하며 함께 모여 예배할 공간을 갖추었습니다.'],
+    ['1977', '3월 27일', '개척 교회 지원 시작', '방배동에 개척한 평강교회를 1년간 지원하며 선교의 첫걸음을 내디뎠습니다.'],
+    ['1984', '3월 18일', '제2 교육관 마련', '늘어나는 주일학교와 성경공부를 위해 제2 교육관을 매입했습니다.'],
+    ['1990', '1월 4일', '첫 선교사 파송', '김여옥 선교사 파송 예배를 드리며 해외 선교를 시작했습니다.'],
+    ['1999', '8월 10일', '첨탑 설치', '교회 첨탑을 세워 반포 하늘 아래 교회의 자리를 알렸습니다.'],
+    ['2005', '', '선교사 파송', '김선철 선교사 파송 예배를 드리며 선교의 지경을 넓혔습니다.'],
+    ['2021', '2월 12일', '이형원 담임목사 부임', '이형원 목사가 담임목사로 부임하여 교회를 섬기기 시작했습니다.'],
+    ['2022', '5월 16일', '방배동으로 이전', '아파트 재건축으로 서초구 효령로34길로 예배당을 옮겼습니다. 같은 해 베트남 하노이 비전트립을 다녀왔습니다.'],
+    ['2025', '3월 16일', '창립 50주년', '50년 동안 교회를 지키시고 인도하신 하나님께 감사하며 창립 50주년 기념 예배를 드렸습니다.'],
+    ['2026', '', '구반포로 이전', '교회가 처음 시작된 반포로 돌아와, 구반포의 새 예배당에서 다음 50년을 향한 예배를 시작했습니다.']
+  ];
+  const eventsEn = [
+    ['1975', 'March 16', 'Banpo Baptist Church Founded', '43 believers gathered in Banpo Apartments for the first service. An offering from Deacon Owen Cooper of Mississippi, USA, became the seed of a small chapel.'],
+    ['1976', 'December', 'Sanctuary Acquired', 'The church purchased its sanctuary, giving the congregation a place to gather for worship.'],
+    ['1977', 'March 27', 'Church Planting Support Begins', 'We supported the newly planted Pyeonggang Church in Bangbae-dong for a year, our first step in missions.'],
+    ['1984', 'March 18', 'Second Education Building', 'We purchased a second education building for our growing Sunday school and Bible studies.'],
+    ['1990', 'January 4', 'First Missionary Sent', 'We commissioned missionary Kim Yeo-ok and began our overseas missions.'],
+    ['1999', 'August 10', 'Steeple Erected', 'We raised the church steeple, marking our place under the Banpo sky.'],
+    ['2005', '', 'Missionary Sent', 'We commissioned missionary Kim Seon-cheol and widened our mission field.'],
+    ['2021', 'February 12', 'Rev. Hyungwon Lee Installed', 'Rev. Hyungwon Lee began serving as our senior pastor.'],
+    ['2022', 'May 16', 'Moved to Bangbae-dong', 'Due to apartment redevelopment, the church moved to Hyoryeong-ro 34-gil, Seocho-gu. That year we also took a vision trip to Hanoi, Vietnam.'],
+    ['2025', 'March 16', '50th Anniversary', 'We thanked God for guiding our church for 50 years with an anniversary service.'],
+    ['2026', '', 'Moved to Gubanpo', 'We returned to Banpo, where the church began, and started worshiping toward the next 50 years in a new sanctuary in Gubanpo.']
+  ];
+  const eventsJa = [
+    ['1975', '3月16日', 'バンポ・バプテスト教会 創立', 'バンポ・アパートで43名の信徒が集い、最初の礼拝をささげました。アメリカ・ミシシッピ州のオーウェン・クーパー執事の献金が、小さな礼拝堂の種となりました。'],
+    ['1976', '12月', '礼拝堂の取得', '教会の本堂を購入し、共に集って礼拝する場所が整えられました。'],
+    ['1977', '3月27日', '開拓教会の支援開始', '方背洞に開拓された平康教会を1年間支援し、宣教の第一歩を踏み出しました。'],
+    ['1984', '3月18日', '第二教育館の取得', '増えていく教会学校と聖書の学びのために、第二教育館を購入しました。'],
+    ['1990', '1月4日', '最初の宣教師派遣', 'キム・ヨオク宣教師の派遣礼拝をささげ、海外宣教を始めました。'],
+    ['1999', '8月10日', '尖塔の設置', '教会の尖塔を建て、盤浦の空の下に教会の場所を示しました。'],
+    ['2005', '', '宣教師派遣', 'キム・ソンチョル宣教師の派遣礼拝をささげ、宣教の働きを広げました。'],
+    ['2021', '2月12日', 'イ・ヒョンウォン主任牧師 就任', 'イ・ヒョンウォン牧師が主任牧師として教会に仕え始めました。'],
+    ['2022', '5月16日', '方背洞へ移転', 'アパートの再建築により、瑞草区 孝寧路34ギルへ礼拝堂を移しました。同じ年にベトナム・ハノイへのビジョントリップにも行きました。'],
+    ['2025', '3月16日', '創立50周年', '50年間教会を守り導いてくださった神様に感謝し、創立50周年記念礼拝をささげました。'],
+    ['2026', '', '旧盤浦へ移転', '教会が始まった盤浦に戻り、旧盤浦の新しい礼拝堂で次の50年に向けた礼拝を始めました。']
+  ];
+  const track = document.getElementById('tlTrack'), fill = document.getElementById('tlFill'), panel = document.getElementById('tlPanel');
+  const $ = id => document.getElementById(id);
+  const n = events.length, dots = [];
+  events.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'tl-dot'; b.style.setProperty('--x', (i / (n - 1) * 100) + '%');
+    b.setAttribute('aria-label', e[0] + '년 ' + e[2]);
+    b.innerHTML = '<span class="d"></span><span class="y">' + e[0] + '</span>';
+    ['mouseenter', 'focus', 'click'].forEach(ev => b.addEventListener(ev, () => show(i)));
+    track.appendChild(b); dots.push(b);
+  });
+  let cur = -1;
+  function show(i) {
+    if (i === cur) return; cur = i;
+    const lang = window.siteLang;
+    const e = (lang === 'en' ? eventsEn : lang === 'ja' ? eventsJa : events)[i];
+    $('tlYear').textContent = e[0]; $('tlDate').textContent = e[1] || (lang === 'en' ? e[0] : lang === 'ja' ? e[0] + '年' : e[0] + '년');
+    $('tlTitle').textContent = e[2]; $('tlDesc').textContent = e[3];
+    dots.forEach((d, k) => { d.classList.toggle('on', k === i); d.classList.toggle('past', k < i); d.setAttribute('aria-pressed', k === i); });
+    fill.style.width = (i / (n - 1) * 100) + '%';
+    panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+  }
+  show(0);
+  window.tlRefresh = () => {
+    const lang = window.siteLang;
+    dots.forEach((d, k) => { const e = (lang === 'en' ? eventsEn : lang === 'ja' ? eventsJa : events)[k]; d.setAttribute('aria-label', lang === 'en' ? e[0] + ' ' + e[2] : e[0] + (lang === 'ja' ? '年 ' : '년 ') + e[2]); });
+    const i = cur; cur = -1; show(i);
+  };
+})();
+</script>
+<script>
+// 온라인 헌금 안내 창: 메뉴나 '헌금 방법 자세히 보기'를 누르면 열림
+(function () {
+  const dlg = document.getElementById('offerDlg');
+  const open = e => { e.preventDefault(); if (dlg.showModal) { if (!dlg.open) dlg.showModal(); } else { dlg.setAttribute('open', ''); } window.lenis && window.lenis.stop(); };
+  const close = () => { dlg.close ? dlg.close() : dlg.removeAttribute('open'); };
+  document.querySelectorAll('.open-offer').forEach(a => a.addEventListener('click', open));
+  document.getElementById('offerClose').addEventListener('click', close);
+  document.getElementById('offerDone').addEventListener('click', close);
+  dlg.addEventListener('click', e => { if (e.target === dlg) close(); });
+  dlg.addEventListener('close', () => { window.lenis && window.lenis.start(); });
+})();
+</script>
+<script>
+// 온라인 헌금: 계좌번호 복사 (본문과 안내 창 두 곳)
+[['copyAcct', 'copyMsg', 'acctNo'], ['dlgCopy', 'dlgCopyMsg', 'dlgAcctNo']].forEach(function (ids) {
+  const btn = document.getElementById(ids[0]), msg = document.getElementById(ids[1]), no = document.getElementById(ids[2]);
+  if (!btn) return;
+  btn.addEventListener('click', () => {
+    const text = no.textContent.trim();
+    const done = t => { msg.textContent = t; setTimeout(() => msg.textContent = '', 2500); };
+    const L = document.documentElement.lang;
+    const M = { en: ['Copied', 'Number selected. Please copy it.'], ja: ['コピーしました', '番号を選択しました。コピーしてください。'] }[L] || ['복사되었어요', '번호를 선택했어요. 복사해 주세요.'];
+    const fallback = () => { const r = document.createRange(); r.selectNodeContents(no); const s = getSelection(); s.removeAllRanges(); s.addRange(r); done(M[1]); };
+    try { navigator.clipboard.writeText(text).then(() => done(M[0]), fallback); } catch (e) { fallback(); }
+  });
+});
+</script>
+<script>
+// 휴대폰 메뉴: ☰ 버튼으로 열고 닫기
+(function () {
+  const hdr = document.querySelector('header.site'), btn = document.getElementById('menuBtn');
+  if (!hdr || !btn) return;
+  const set = open => { hdr.classList.toggle('menu-open', open); btn.setAttribute('aria-expanded', open); if (window.lenis) { open ? window.lenis.stop() : window.lenis.start(); } };
+  btn.addEventListener('click', e => { e.stopPropagation(); set(!hdr.classList.contains('menu-open')); });
+  hdr.querySelectorAll('nav.main a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && hdr.classList.contains('menu-open')) { set(false); btn.focus(); } });
+  document.addEventListener('click', e => { if (hdr.classList.contains('menu-open') && !e.target.closest('header.site')) set(false); });
+  addEventListener('resize', () => { if (innerWidth > 900 && hdr.classList.contains('menu-open')) set(false); });
+})();
+</script>
+<script>
+// 상단 메뉴: 마우스를 올리면 소메뉴가 열리고, 클릭(터치)으로도 열고 닫을 수 있음
+(function () {
+  const items = document.querySelectorAll('.nav-item');
+  const closeAll = except => items.forEach(it => { if (it !== except) { it.classList.remove('open'); it.querySelector('.nav-top').setAttribute('aria-expanded', 'false'); } });
+  items.forEach(it => {
+    const btn = it.querySelector('.nav-top');
+    btn.addEventListener('click', () => {
+      const open = !it.classList.contains('open');
+      closeAll(it); it.classList.toggle('open', open); btn.setAttribute('aria-expanded', open);
+    });
+    it.querySelectorAll('.sub a').forEach(a => a.addEventListener('click', () => { closeAll(); a.blur(); }));
+  });
+  document.addEventListener('click', e => { if (!e.target.closest('.nav-item')) closeAll(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeAll(); });
+})();
+</script>
+<script>
+// 유튜브 채널 주소 (교회 채널로 바꿔 주세요)
+const CHANNEL = 'https://www.youtube.com/@%EB%B0%98%ED%8F%AC%EC%B9%A8%EB%A1%80%EA%B5%90%ED%9A%8C';
+document.querySelectorAll('.yt-channel').forEach(a => a.href = CHANNEL);
+// 설교 카드: data-video에 영상 ID가 있으면 섬네일과 링크 연결
+document.querySelectorAll('.sermon').forEach(card => {
+  const id = (card.dataset.video || '').trim();
+  if (!id) { card.href = CHANNEL; return; }
+  card.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id);
+  const img = card.querySelector('img');
+  img.onload = () => { img.hidden = false; };
+  img.onerror = () => { img.hidden = true; };
+  img.src = 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/hqdefault.jpg';
+  img.alt = card.querySelector('h3').textContent + ' 설교 영상';
+});
+</script>
+<script>
+// 언어 전환 (한국어 / English). 새 언어를 추가하려면 아래 사전에 항목을 늘리고 select에 option을 추가하세요.
+(function () {
+  const EN = {
+    "홈페이지 시안 C · 사역자 이름, 설교, 상세 주소와 교통은 아직 예시 내용이에요": "Draft C · Staff names, sermons and some details are still placeholders",
+    "반포침례교회": "Banpo Baptist Church",
+    "주요 메뉴": "Main menu",
+    "교회 소개": "About",
+    "교회 비전": "Our Vision",
+    "예배 · 양육 · 선교": "Worship · Discipleship · Mission",
+    "교회 역사": "Our History",
+    "걸어온 길": "Our Journey",
+    "섬기는 분들": "Our Pastors",
+    "담임목사 · 협동 사역자 · 전도사": "Senior Pastor · Associate Minister · Evangelist",
+    "찬양팀 · 행정팀": "Worship & Office Teams",
+    "함께 섬기는 팀": "Teams who serve",
+    "새가족 안내": "New Here",
+    "처음 오신 분께": "For first-time visitors",
+    "예배 안내": "Worship",
+    "바이블스쿨": "Bible School",
+    "주일 오전 10:00": "Sunday 10:00 AM",
+    "주일 예배": "Sunday Worship",
+    "주일 오전 11:00": "Sunday 11:00 AM",
+    "청년 예배": "Young Adults Worship",
+    "주일 오후 1:00": "Sunday 1:00 PM",
+    "수요 예배": "Wednesday Worship",
+    "수요일 오전 11:00": "Wednesday 11:00 AM",
+    "설교": "Sermons",
+    "최근 설교": "Recent Sermons",
+    "이번 주 말씀": "This Week's Message",
+    "유튜브 채널 ↗": "YouTube Channel ↗",
+    "지난 설교 전체 보기": "Watch all past sermons",
+    "오시는 길": "Visit",
+    "주소와 교통": "Address & Directions",
+    "구반포역 4·5번 출구 도보 5분": "5 min walk from Gubanpo Stn. Exit 4/5",
+    "온라인 헌금": "Online Giving",
+    "헌금 계좌 안내": "Bank account for offerings",
+    "지도에서 보기 ↗": "View on map ↗",
+    "네이버 지도": "Naver Map",
+    "처음 오셨나요?": "New here?",
+    "선한 영향력을 끼치는 교회": "A church that makes a good difference",
+    "최근 설교 보기": "Watch recent sermons",
+    "위치": "Location",
+    "서초구 신반포로 20 (구반포역 5분)": "20 Sinbanpo-ro, Seocho-gu (5 min from Gubanpo Stn.)",
+    "교회의 목표": "Our Mission",
+    "예배하고,": "We worship,",
+    "자라고,": "we grow,",
+    "나아갑니다": "we go out.",
+    "마태복음 28:19–20": "Matthew 28:19–20",
+    "예배": "Worship",
+    "살아 있는 예배": "Living Worship",
+    "온 세대가 한자리에서 마음을 다해 하나님께 예배합니다.": "All generations gather to worship God with their whole hearts.",
+    "양육": "Discipleship",
+    "말씀으로 자라는 제자": "Disciples Growing in the Word",
+    "바이블스쿨과 소그룹으로 삶이 변화되는 신앙을 세워 갑니다.": "Through Bible School and small groups, we build a faith that transforms lives.",
+    "선교": "Mission",
+    "이웃과 열방을 향한 섬김": "Serving Our Neighbors and the Nations",
+    "지역의 소외된 이웃을 돌보고, 선교사님들과 함께 복음을 전합니다.": "We care for the marginalized in our community and share the gospel together with our missionaries.",
+    "각 연도의 점에 마우스를 올리면 그해의 이야기가 아래에 크게 나타나요.": "Hover over a year to see what happened that year.",
+    "기념 영상 · 11분": "Anniversary video · 11 min",
+    "반포침례교회 창립 50주년 기념 영상": "Banpo Baptist Church 50th Anniversary Video",
+    "2025.03.16 · 유튜브에서 보기 ↗": "March 16, 2025 · Watch on YouTube ↗",
+    "창립 50주년 기념 영상의 50년 연혁(1975–2025)을 바탕으로 정리했습니다.": "Based on the 50-year history (1975–2025) in our 50th anniversary video.",
+    "함께 섬기는 사람들": "The People Who Serve",
+    "담임목사 이형원 목사": "Senior Pastor Rev. Hyungwon Lee",
+    "사진 자리": "Photo",
+    "담임목사": "Senior Pastor",
+    "이형원 목사": "Rev. Hyungwon Lee",
+    "\"한 가족처럼 서로를 돌보는 교회가 되기를 소망합니다.\"": "\"I pray we will be a church that cares for one another like one family.\"",
+    "협동 사역자 ○○○ 목사": "Associate Minister Rev. ○○○",
+    "협동 사역자": "Associate Minister",
+    "○○○ 목사": "Rev. ○○○",
+    "교육 · 청년부": "Education · Young Adults",
+    "전도사 ○○○ 전도사": "Evangelist ○○○",
+    "전도사": "Evangelist",
+    "○○○ 전도사": "Evangelist ○○○",
+    "찬": "W",
+    "찬양팀": "Worship Team",
+    "예배 찬양과 반주": "Praise and accompaniment",
+    "팀장 ○○○ 집사 · 반주 ○○○ · 싱어 ○○○": "Leader: Deacon ○○○ · Piano: ○○○ · Vocals: ○○○",
+    "행": "O",
+    "행정팀": "Office Team",
+    "교회 사무와 안내": "Church office & information",
+    "○○○ 간사 · 평일 10시–5시": "○○○ · Weekdays 10 AM–5 PM",
+    "주일에 만나요": "See You on Sunday",
+    "주일": "Sunday",
+    "오전": "AM",
+    "오후": "PM",
+    "수요일": "Wednesday",
+    "모든 예배는 상가 A동 3층 305호 예배당에서 드립니다.": "All services are held in Room 305, 3F, Shopping Arcade Building A.",
+    "유튜브에서 전체 보기 ↗": "Watch all on YouTube ↗",
+    "대림절 첫째 주": "First Sunday of Advent",
+    "한밤중에 들판으로 온 소식": "Good News to the Fields at Midnight",
+    "누가복음 2:8–14 · 이형원 목사 · 2026.11.29": "Luke 2:8–14 · Rev. Hyungwon Lee · Nov 29, 2026",
+    "추수감사주일": "Thanksgiving Sunday",
+    "이삭 줍는 밭의 은혜": "Grace in the Gleaning Fields",
+    "룻기 2:1–12 · 2026.11.22": "Ruth 2:1–12 · Nov 22, 2026",
+    "시편 강해": "Psalms Series",
+    "푸른 풀밭, 쉴 만한 물가": "Green Pastures, Quiet Waters",
+    "시편 23편 · 2026.11.15": "Psalm 23 · Nov 15, 2026",
+    "내 영혼아 잠잠히 하나님만 바라라": "My Soul, Wait in Silence for God Alone",
+    "시편 62편 · 2026.11.08": "Psalm 62 · Nov 8, 2026",
+    "편한 마음으로 오세요. 예배 후 본당 입구에서 새가족 담당자가 반갑게 안내해 드립니다.": "Come as you are. After the service, our welcome team will gladly greet you at the sanctuary entrance.",
+    "예배 시간": "Service Times",
+    "바이블스쿨 오전 10시 · 주일 예배 오전 11시": "Bible School 10 AM · Sunday Worship 11 AM",
+    "설교 먼저 듣기": "Listen to a Sermon First",
+    "최근 설교로 교회를 먼저 만나 보세요.": "Get to know us through our recent sermons.",
+    "주소와 주차 안내를 확인하세요.": "Check our address and parking information.",
+    "구반포에서 만나요": "Meet Us in Gubanpo",
+    "서울 서초구 신반포로 20": "20 Sinbanpo-ro, Seocho-gu, Seoul",
+    "상가 A동 3층 305호": "Room 305, 3F, Shopping Arcade Bldg. A",
+    "우편번호": "Postal code",
+    "지하철": "Subway",
+    "9호선 구반포역 4·5번 출구 도보 5분": "Line 9 Gubanpo Station, Exit 4 or 5 · 5 min walk",
+    "주차": "Parking",
+    "상가 주차장 이용 가능": "Shopping arcade parking available",
+    "문의": "Contact",
+    "(임시 번호)": "(temporary number)",
+    "신반포로 20 상가 A동 3층 305호 · 구반포역 도보 5분": "Room 305, Bldg. A, 20 Sinbanpo-ro · 5 min from Gubanpo Stn.",
+    "네이버 지도에서 보기 ↗": "View on Naver Map ↗",
+    "마음을 담아 드리는 헌금": "Giving from the Heart",
+    "예배에 함께하지 못하실 때에도 아래 계좌로 헌금하실 수 있습니다. 드려진 헌금은 예배와 교육, 선교와 이웃 섬김에 귀하게 쓰입니다.": "Even when you can't join us in person, you can give through the account below. Your offerings support worship, education, missions and serving our neighbors.",
+    "○○은행": "○○ Bank",
+    "임시 계좌": "Temporary account",
+    "예금주 · 반포침례교회": "Account holder · Banpo Baptist Church",
+    "계좌번호 복사": "Copy account number",
+    "십일조": "Tithe",
+    "주일헌금": "Sunday Offering",
+    "감사헌금": "Thanksgiving Offering",
+    "선교헌금": "Mission Offering",
+    "구제헌금": "Relief Offering",
+    "서울 서초구 신반포로 20 상가 A동 3층 305호 (06548) · © 2026 반포침례교회": "Room 305, 3F, Shopping Arcade Bldg. A, 20 Sinbanpo-ro, Seocho-gu, Seoul (06548) · © 2026 Banpo Baptist Church",
+    "메뉴": "Menu",
+    "헌금 방법과 계좌 안내": "How to give & account",
+    "헌금 방법 자세히 보기": "See how to give",
+    "온라인 헌금 안내": "How to Give Online",
+    "닫기": "Close",
+    "아래 순서대로 인터넷뱅킹이나 은행 앱에서 헌금하실 수 있습니다.": "You can give through internet or mobile banking by following the steps below.",
+    "헌금 계좌": "Offering account",
+    "은행 앱 열기": "Open your banking app",
+    "사용하시는 은행 앱이나 인터넷뱅킹에 로그인하고 '이체'를 누르세요.": "Log in to your banking app or internet banking and choose 'Transfer'.",
+    "계좌번호 입력": "Enter the account number",
+    "위의 은행을 고르고 계좌번호를 붙여 넣으세요. 받는 분이 '반포침례교회'인지 꼭 확인해 주세요.": "Choose the bank above and paste the account number. Make sure the recipient shows as '반포침례교회' (Banpo Baptist Church).",
+    "보내는 분 이름 적기": "Add your name",
+    "'받는 분 통장 표시' 칸에 이름과 헌금 종류를 적어 주세요.": "In the memo shown to the recipient, enter your name and the offering type.",
+    "금액 확인 후 이체": "Confirm and send",
+    "금액과 받는 분을 다시 확인하고 이체를 마치면 헌금이 완료됩니다.": "Check the amount and recipient once more, then complete the transfer.",
+    "헌금 종류별 표기": "How to label your offering",
+    "홍길동십일조": "HongGildong-Tithe",
+    "홍길동주일": "HongGildong-Sunday",
+    "홍길동감사": "HongGildong-Thanks",
+    "홍길동선교": "HongGildong-Mission",
+    "홍길동구제": "HongGildong-Relief",
+    "기부금 영수증": "Donation receipts",
+    "연말정산용 기부금 영수증이 필요하시면 교회 사무실로 연락해 주세요.": "If you need a donation receipt for year-end tax settlement, please contact the church office.",
+    "주일설교 · 43분": "Sunday Sermon · 43 min",
+    "주일설교 · 34분": "Sunday Sermon · 34 min",
+    "주일설교 · 48분": "Sunday Sermon · 48 min",
+    "주일설교 · 29분": "Sunday Sermon · 29 min",
+    "\"하나님의 위로를 맛보며 삽시다!\"": "\"Let Us Live Tasting God's Comfort!\"",
+    "위기의 때에 기억해야 할 말씀": "Words to Remember in Times of Crisis",
+    "중보기도의 힘": "The Power of Intercessory Prayer",
+    "이사야 40:1–3 · 이형원 목사 · 2026.12.06": "Isaiah 40:1–3 · Rev. Hyungwon Lee · Dec 6, 2026",
+    "고린도전서 1:22–29 · 노동준 전도사 · 2026.11.29": "1 Corinthians 1:22–29 · Evangelist Dongjun Noh · Nov 29, 2026",
+    "이사야 61:1–3 · 이형원 목사 · 2026.10.25": "Isaiah 61:1–3 · Rev. Hyungwon Lee · Oct 25, 2026",
+    "에베소서 6:18, 디모데전서 2:1–2 · 이형원 목사 · 2026.10.11": "Ephesians 6:18, 1 Timothy 2:1–2 · Rev. Hyungwon Lee · Oct 11, 2026",
+    "언어 선택 / Language": "Language"
+  };
+  const JA = {
+    "홈페이지 시안 C · 사역자 이름, 설교, 상세 주소와 교통은 아직 예시 내용이에요": "ホームページ案C · 教職者名・説教・一部の詳細はまだ仮の内容です",
+    "반포침례교회": "バンポ・バプテスト教会",
+    "주요 메뉴": "メインメニュー",
+    "교회 소개": "教会紹介",
+    "교회 비전": "教会のビジョン",
+    "예배 · 양육 · 선교": "礼拝 · 養育 · 宣教",
+    "교회 역사": "教会の歴史",
+    "걸어온 길": "歩んできた道",
+    "섬기는 분들": "仕える人々",
+    "담임목사 · 협동 사역자 · 전도사": "主任牧師 · 協力教職者 · 伝道師",
+    "찬양팀 · 행정팀": "賛美チーム · 事務チーム",
+    "함께 섬기는 팀": "共に仕えるチーム",
+    "새가족 안내": "初めての方へ",
+    "처음 오신 분께": "初めて来られた方へ",
+    "예배 안내": "礼拝案内",
+    "바이블스쿨": "バイブルスクール",
+    "주일 오전 10:00": "日曜 午前10:00",
+    "주일 예배": "主日礼拝",
+    "주일 오전 11:00": "日曜 午前11:00",
+    "청년 예배": "青年礼拝",
+    "주일 오후 1:00": "日曜 午後1:00",
+    "수요 예배": "水曜礼拝",
+    "수요일 오전 11:00": "水曜 午前11:00",
+    "설교": "説教",
+    "최근 설교": "最近の説教",
+    "이번 주 말씀": "今週のみことば",
+    "유튜브 채널 ↗": "YouTubeチャンネル ↗",
+    "지난 설교 전체 보기": "過去の説教をすべて見る",
+    "오시는 길": "アクセス",
+    "주소와 교통": "住所と交通",
+    "구반포역 4·5번 출구 도보 5분": "旧盤浦駅 4・5番出口から徒歩5分",
+    "온라인 헌금": "オンライン献金",
+    "헌금 계좌 안내": "献金口座のご案内",
+    "지도에서 보기 ↗": "地図で見る ↗",
+    "네이버 지도": "NAVER地図",
+    "처음 오셨나요?": "初めての方へ",
+    "선한 영향력을 끼치는 교회": "良い影響を広げる教会",
+    "최근 설교 보기": "最近の説教を見る",
+    "위치": "所在地",
+    "서초구 신반포로 20 (구반포역 5분)": "瑞草区 新盤浦路20（旧盤浦駅から5分）",
+    "교회의 목표": "教会の目標",
+    "예배하고,": "礼拝し、",
+    "자라고,": "成長し、",
+    "나아갑니다": "出て行きます",
+    "마태복음 28:19–20": "マタイの福音書 28章19–20節",
+    "예배": "礼拝",
+    "살아 있는 예배": "生きた礼拝",
+    "온 세대가 한자리에서 마음을 다해 하나님께 예배합니다.": "すべての世代が一つの場所に集い、心を尽くして神様を礼拝します。",
+    "양육": "養育",
+    "말씀으로 자라는 제자": "みことばによって成長する弟子",
+    "바이블스쿨과 소그룹으로 삶이 변화되는 신앙을 세워 갑니다.": "バイブルスクールと小グループを通して、人生が変えられる信仰を築いていきます。",
+    "선교": "宣教",
+    "이웃과 열방을 향한 섬김": "隣人と諸国民への奉仕",
+    "지역의 소외된 이웃을 돌보고, 선교사님들과 함께 복음을 전합니다.": "地域の孤立した隣人を支え、宣教師の方々と共に福音を伝えます。",
+    "각 연도의 점에 마우스를 올리면 그해의 이야기가 아래에 크게 나타나요.": "各年の点にマウスを合わせると、その年の出来事が下に表示されます。",
+    "기념 영상 · 11분": "記念映像 · 11分",
+    "반포침례교회 창립 50주년 기념 영상": "バンポ・バプテスト教会 創立50周年記念映像",
+    "2025.03.16 · 유튜브에서 보기 ↗": "2025年3月16日 · YouTubeで見る ↗",
+    "창립 50주년 기념 영상의 50년 연혁(1975–2025)을 바탕으로 정리했습니다.": "創立50周年記念映像の50年の沿革（1975–2025）をもとにまとめました。",
+    "함께 섬기는 사람들": "共に仕える人々",
+    "담임목사 이형원 목사": "主任牧師 イ・ヒョンウォン牧師",
+    "사진 자리": "写真",
+    "담임목사": "主任牧師",
+    "이형원 목사": "イ・ヒョンウォン牧師",
+    "\"한 가족처럼 서로를 돌보는 교회가 되기를 소망합니다.\"": "「一つの家族のように互いを支え合う教会となることを願っています。」",
+    "협동 사역자 ○○○ 목사": "協力教職者 ○○○牧師",
+    "협동 사역자": "協力教職者",
+    "○○○ 목사": "○○○牧師",
+    "교육 · 청년부": "教育 · 青年部",
+    "전도사 ○○○ 전도사": "伝道師 ○○○",
+    "전도사": "伝道師",
+    "○○○ 전도사": "○○○伝道師",
+    "찬": "賛",
+    "찬양팀": "賛美チーム",
+    "예배 찬양과 반주": "礼拝の賛美と奏楽",
+    "팀장 ○○○ 집사 · 반주 ○○○ · 싱어 ○○○": "リーダー ○○○執事 · 奏楽 ○○○ · ボーカル ○○○",
+    "행": "事",
+    "행정팀": "事務チーム",
+    "교회 사무와 안내": "教会事務とご案内",
+    "○○○ 간사 · 평일 10시–5시": "○○○ · 平日10時–17時",
+    "주일에 만나요": "日曜日にお会いしましょう",
+    "주일": "日曜日",
+    "오전": "午前",
+    "오후": "午後",
+    "수요일": "水曜日",
+    "모든 예배는 상가 A동 3층 305호 예배당에서 드립니다.": "すべての礼拝は商店街A棟3階305号の礼拝堂で行われます。",
+    "유튜브에서 전체 보기 ↗": "YouTubeですべて見る ↗",
+    "대림절 첫째 주": "待降節第一主日",
+    "한밤중에 들판으로 온 소식": "真夜中の野に届いた知らせ",
+    "누가복음 2:8–14 · 이형원 목사 · 2026.11.29": "ルカの福音書 2章8–14節 · イ・ヒョンウォン牧師 · 2026年11月29日",
+    "추수감사주일": "収穫感謝礼拝",
+    "이삭 줍는 밭의 은혜": "落ち穂拾いの畑の恵み",
+    "룻기 2:1–12 · 2026.11.22": "ルツ記 2章1–12節 · 2026年11月22日",
+    "시편 강해": "詩篇講解",
+    "푸른 풀밭, 쉴 만한 물가": "緑の牧場、いこいの水のほとり",
+    "시편 23편 · 2026.11.15": "詩篇 23篇 · 2026年11月15日",
+    "내 영혼아 잠잠히 하나님만 바라라": "わがたましいよ、黙ってただ神を待ち望め",
+    "시편 62편 · 2026.11.08": "詩篇 62篇 · 2026年11月8日",
+    "편한 마음으로 오세요. 예배 후 본당 입구에서 새가족 담당자가 반갑게 안내해 드립니다.": "どうぞお気軽にお越しください。礼拝後、礼拝堂の入口で担当者が喜んでご案内いたします。",
+    "예배 시간": "礼拝時間",
+    "바이블스쿨 오전 10시 · 주일 예배 오전 11시": "バイブルスクール 午前10時 · 主日礼拝 午前11時",
+    "설교 먼저 듣기": "まず説教を聞いてみる",
+    "최근 설교로 교회를 먼저 만나 보세요.": "最近の説教を通して、まず教会を知ってください。",
+    "주소와 주차 안내를 확인하세요.": "住所と駐車場のご案内をご確認ください。",
+    "구반포에서 만나요": "旧盤浦でお会いしましょう",
+    "서울 서초구 신반포로 20": "ソウル特別市 瑞草区 新盤浦路20",
+    "상가 A동 3층 305호": "商店街A棟 3階 305号",
+    "우편번호": "郵便番号",
+    "지하철": "地下鉄",
+    "9호선 구반포역 4·5번 출구 도보 5분": "9号線 旧盤浦駅 4・5番出口から徒歩5分",
+    "주차": "駐車場",
+    "상가 주차장 이용 가능": "商店街の駐車場をご利用いただけます",
+    "문의": "お問い合わせ",
+    "(임시 번호)": "（仮の番号）",
+    "신반포로 20 상가 A동 3층 305호 · 구반포역 도보 5분": "新盤浦路20 商店街A棟3階305号 · 旧盤浦駅から徒歩5分",
+    "네이버 지도에서 보기 ↗": "NAVER地図で見る ↗",
+    "마음을 담아 드리는 헌금": "心を込めてささげる献金",
+    "예배에 함께하지 못하실 때에도 아래 계좌로 헌금하실 수 있습니다. 드려진 헌금은 예배와 교육, 선교와 이웃 섬김에 귀하게 쓰입니다.": "礼拝に参加できないときも、下記の口座から献金していただけます。ささげられた献金は、礼拝と教育、宣教と隣人への奉仕のために大切に用いられます。",
+    "○○은행": "○○銀行",
+    "임시 계좌": "仮の口座",
+    "예금주 · 반포침례교회": "口座名義 · バンポ・バプテスト教会",
+    "계좌번호 복사": "口座番号をコピー",
+    "십일조": "十分の一献金",
+    "주일헌금": "主日献金",
+    "감사헌금": "感謝献金",
+    "선교헌금": "宣教献金",
+    "구제헌금": "救済献金",
+    "서울 서초구 신반포로 20 상가 A동 3층 305호 (06548) · © 2026 반포침례교회": "ソウル特別市 瑞草区 新盤浦路20 商店街A棟3階305号（06548） · © 2026 バンポ・バプテスト教会",
+    "메뉴": "メニュー",
+    "헌금 방법과 계좌 안내": "献金方法と口座のご案内",
+    "헌금 방법 자세히 보기": "献金方法を詳しく見る",
+    "온라인 헌금 안내": "オンライン献金のご案内",
+    "닫기": "閉じる",
+    "아래 순서대로 인터넷뱅킹이나 은행 앱에서 헌금하실 수 있습니다.": "以下の手順で、インターネットバンキングや銀行アプリから献金できます。",
+    "헌금 계좌": "献金口座",
+    "은행 앱 열기": "銀行アプリを開く",
+    "사용하시는 은행 앱이나 인터넷뱅킹에 로그인하고 '이체'를 누르세요.": "お使いの銀行アプリまたはインターネットバンキングにログインし、「振込」を選びます。",
+    "계좌번호 입력": "口座番号を入力",
+    "위의 은행을 고르고 계좌번호를 붙여 넣으세요. 받는 분이 '반포침례교회'인지 꼭 확인해 주세요.": "上記の銀行を選び、口座番号を貼り付けます。受取人が「반포침례교회」（バンポ・バプテスト教会）になっているか必ずご確認ください。",
+    "보내는 분 이름 적기": "お名前を記入",
+    "'받는 분 통장 표시' 칸에 이름과 헌금 종류를 적어 주세요.": "受取人に表示されるメモ欄に、お名前と献金の種類をご記入ください。",
+    "금액 확인 후 이체": "金額を確認して振込",
+    "금액과 받는 분을 다시 확인하고 이체를 마치면 헌금이 완료됩니다.": "金額と受取人をもう一度確認し、振込を完了すると献金が完了します。",
+    "헌금 종류별 표기": "献金の種類別の記入例",
+    "홍길동십일조": "ホンギルドン十分の一",
+    "홍길동주일": "ホンギルドン主日",
+    "홍길동감사": "ホンギルドン感謝",
+    "홍길동선교": "ホンギルドン宣教",
+    "홍길동구제": "ホンギルドン救済",
+    "기부금 영수증": "寄付金領収書",
+    "연말정산용 기부금 영수증이 필요하시면 교회 사무실로 연락해 주세요.": "年末調整用の寄付金領収書が必要な方は、教会事務室までご連絡ください。",
+    "주일설교 · 43분": "主日説教 · 43分",
+    "주일설교 · 34분": "主日説教 · 34分",
+    "주일설교 · 48분": "主日説教 · 48分",
+    "주일설교 · 29분": "主日説教 · 29分",
+    "\"하나님의 위로를 맛보며 삽시다!\"": "「神の慰めを味わいながら生きましょう！」",
+    "위기의 때에 기억해야 할 말씀": "危機の時に覚えておくべきみことば",
+    "중보기도의 힘": "とりなしの祈りの力",
+    "이사야 40:1–3 · 이형원 목사 · 2026.12.06": "イザヤ書 40章1–3節 · イ・ヒョンウォン牧師 · 2026年12月6日",
+    "고린도전서 1:22–29 · 노동준 전도사 · 2026.11.29": "コリント人への手紙第一 1章22–29節 · ノ・ドンジュン伝道師 · 2026年11月29日",
+    "이사야 61:1–3 · 이형원 목사 · 2026.10.25": "イザヤ書 61章1–3節 · イ・ヒョンウォン牧師 · 2026年10月25日",
+    "에베소서 6:18, 디모데전서 2:1–2 · 이형원 목사 · 2026.10.11": "エペソ人への手紙 6章18節、テモテへの手紙第一 2章1–2節 · イ・ヒョンウォン牧師 · 2026年10月11日",
+    "언어 선택 / Language": "言語を選択"
+  };
+  const JA_HTML = {
+    i18nStatement: '神を<em>礼拝</em>し、みことばによって<em>成長</em>し、隣人と世界へ<em>出て行く</em>教会になります。',
+    i18nHow: 'お振込みの際は<b>お名前＋献金の種類</b>をご記入ください。<br><span>例）ホンギルドン感謝、ホンギルドン宣教</span>'
+  };
+  const EN_HTML = {
+    i18nStatement: 'We will be a church that <em>worships</em> God, <em>grows</em> in His Word, and <em>goes out</em> to our neighbors and the world.',
+    i18nHow: 'When you transfer, please include <b>your name + offering type</b>.<br><span>e.g. HongGildong-Thanks, HongGildong-Mission</span>'
+  };
+  const SKIP = '#tlPanel, .tl-track, script, style';
+  const origText = new Map(), origAttr = new Map(), origHtml = {};
+  let collected = false;
+  function collect() {
+    const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: n => (n.parentElement && n.parentElement.closest(SKIP)) || !n.nodeValue.trim() ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    let n; while ((n = w.nextNode())) origText.set(n, n.nodeValue);
+    document.querySelectorAll('[alt],[aria-label],[title]').forEach(el => {
+      if (el.closest('#tlPanel, .tl-track')) return;
+      const attrs = {};
+      ['alt', 'aria-label', 'title'].forEach(a => { if (el.hasAttribute(a)) attrs[a] = el.getAttribute(a); });
+      origAttr.set(el, attrs);
+    });
+    Object.keys(EN_HTML).forEach(id => { const el = document.getElementById(id); if (el) origHtml[id] = el.innerHTML; });
+    collected = true;
+  }
+  function apply(lang) {
+    if (!collected) collect();
+    const D = { en: EN, ja: JA }[lang] || null, H = { en: EN_HTML, ja: JA_HTML }[lang] || null;
+    Object.keys(origHtml).forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = H ? H[id] : origHtml[id]; });
+    origText.forEach((orig, node) => {
+      if (!node.isConnected) return;
+      const key = orig.trim();
+      node.nodeValue = D && D[key] ? orig.replace(key, D[key]) : orig;
+    });
+    origAttr.forEach((attrs, el) => {
+      Object.keys(attrs).forEach(a => el.setAttribute(a, D && D[attrs[a]] ? D[attrs[a]] : attrs[a]));
+    });
+    document.documentElement.lang = D ? lang : 'ko';
+    window.siteLang = lang;
+    if (window.tlRefresh) window.tlRefresh();
+    try { localStorage.setItem('bbc-lang', lang); } catch (e) {}
+  }
+  const sel = document.getElementById('langSel');
+  let saved = 'ko';
+  try { saved = localStorage.getItem('bbc-lang') || 'ko'; } catch (e) {}
+  sel.value = ['en', 'ja'].includes(saved) ? saved : 'ko';
+  sel.addEventListener('change', () => apply(sel.value));
+  if (sel.value !== 'ko') apply(sel.value);
+})();
+</script>
+</body>
+</html>
